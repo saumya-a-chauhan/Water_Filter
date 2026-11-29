@@ -27,6 +27,7 @@
     <section class="step" id="s-floor">
       <h2><span class="n">2</span><span data-i18n="step2"></span></h2>
       <div class="choices floorsel" id="floors"></div>
+      <div id="floorAlerts" class="staff-alerts"></div>
     </section>
 
     <section class="step" id="s-type">
@@ -83,7 +84,8 @@
 <script src="assets/app.js"></script>
 <script>
 (function () {
-  const { CFG, TYPES, ICONS, API, store, t, esc, todayISO, addDays, fmtDate, mountChrome, gate, lockPhone, compressImage } = SP;
+  const { CFG, TYPES, ICONS, API, store, t, esc, todayISO, addDays, fmtDate, mountChrome, gate, lockPhone, compressImage, floorAlerts, alertsHtml } = SP;
+  const floorCache = {};
   mountChrome();
   const MAX_FILES = 6, MAX_VIDEO = 20 * 1024 * 1024;
 
@@ -116,6 +118,7 @@
       `<button type="button" class="choice ${state.when === v ? "on" : ""}" data-v="${v}" aria-pressed="${state.when === v}">${esc(l)}</button>`).join("");
     $("otherDateWrap").hidden = state.when !== "other";
     renderMedia();
+    renderFloorAlerts();
 
     $("hostels").querySelectorAll(".choice").forEach(b => b.onclick = () => { state.hostel = b.dataset.v; clearMissing("s-hostel"); render(); });
     $("floors").querySelectorAll(".choice").forEach(b => b.onclick = () => { state.floor = Number(b.dataset.v); clearMissing("s-floor"); render(); });
@@ -123,6 +126,25 @@
       const v = b.dataset.v; state.types.has(v) ? state.types.delete(v) : state.types.add(v); clearMissing("s-type"); render();
     });
     $("dates").querySelectorAll(".choice").forEach(b => b.onclick = () => { state.when = b.dataset.v; render(); });
+  }
+
+  // What is due on the chosen floor, so staff know what to clean.
+  function renderFloorAlerts() {
+    const box = $("floorAlerts");
+    if (!state.hostel || !state.floor) { box.innerHTML = ""; return; }
+    const key = state.hostel + "_" + state.floor;
+    const list = floorCache[key];
+    if (list === undefined) {
+      floorCache[key] = null;
+      box.innerHTML = `<p class="empty" style="padding:10px 0">${esc(t("loading"))}</p>`;
+      API.list({ hostel: state.hostel, floor: state.floor })
+        .then(es => { floorCache[key] = es; })
+        .catch(() => { delete floorCache[key]; })
+        .then(() => { if (state.hostel + "_" + state.floor === key) renderFloorAlerts(); });
+      return;
+    }
+    if (list === null) return;
+    box.innerHTML = `<h3 class="mini-h">${esc(t("alerts"))}</h3>` + alertsHtml(floorAlerts(state.hostel, state.floor, list));
   }
 
   function renderMedia() {
@@ -214,6 +236,7 @@
     if (!res || !res.ok) return failed(res);
 
     setBtn(t("save"), false);
+    delete floorCache[state.hostel + "_" + state.floor];
     store.set("sp_staff_hostel", state.hostel);
     store.set("sp_staff_name", payload.name);
     $("doneText").textContent = payload.types.map(ty => t("act_" + ty)).join(" · ") + " — " +

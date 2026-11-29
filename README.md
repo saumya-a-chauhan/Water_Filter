@@ -44,7 +44,9 @@ Open `qr.html` on a laptop, pick a hostel or both, and click **Print**. Each A4 
 ## Settings
 
 All in [`assets/config.js`](assets/config.js):
-- `THRESHOLDS`: after how many days an item turns amber and red. Defaults: filter, dispenser and fridge cleaning 7 / 14 days, plastic jar replacement 180 / 365 days. Agree on these with facilities.
+- `INTERVAL`: how often each item should be done. Defaults: filter, dispenser and fridge every 7 days (weekly cleaning), plastic jar replaced every 180 days.
+- `THRESHOLDS`: after how many days an item turns amber and red. Defaults: weekly items 5 / 7 days (amber on days 6–7, red when overdue), jar 150 / 180 days. Agree on these with facilities.
+- `SCHEDULE`: planned cleanings, for example `{ hostel: "girls", floor: 4, type: "fridge", date: "2026-12-01", time: "10:00" }` (`floor: "all"` covers every floor of that hostel). They appear as alerts on the floor page, the staff page and the warden overview, and turn red if the date passes without a matching entry.
 - `FLOORS`, `HOSTELS`: number of floors and hostels.
 
 ## Fixing a mistake

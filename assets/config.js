@@ -12,11 +12,22 @@ window.SAAF_CONFIG = {
   HOSTELS: ["boys", "girls"],
   FLOORS: 10,
 
+  // How often each item should be done, in days. Cleaning is weekly;
+  // the plastic dispenser jar is replaced every 6 months.
+  INTERVAL: { filter: 7, dispenser: 7, jar: 180, fridge: 7 },
+
   // Days after which an item turns amber (first number) and red (second).
+  // Weekly items: green up to 5 days, amber on days 6–7 (due), red after 7.
   THRESHOLDS: {
-    filter: [7, 14],      // steel filter cleaning
-    dispenser: [7, 14],   // dispenser cleaning
-    jar: [180, 365],      // plastic jar replacement
-    fridge: [7, 14]       // fridge clear-out of expired food
-  }
+    filter: [5, 7],       // steel filter cleaning
+    dispenser: [5, 7],    // dispenser cleaning
+    jar: [150, 180],      // plastic jar replacement
+    fridge: [5, 7]        // fridge clear-out of expired food
+  },
+
+  // Planned cleanings shown to students and the warden.
+  // hostel: "boys" | "girls"; floor: 1–10 or "all"; type: filter | dispenser | jar | fridge
+  SCHEDULE: [
+    { hostel: "girls", floor: 4, type: "fridge", date: "2026-12-01", time: "10:00" }
+  ]
 };

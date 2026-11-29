@@ -22,6 +22,10 @@
   </section>
 
   <div id="verdict"></div>
+  <section class="alerts-box" id="alertsBox" hidden>
+    <h2 class="mini-h" data-i18n="alerts"></h2>
+    <div id="alerts"></div>
+  </section>
   <div class="items" id="items"></div>
   <p class="hint" data-i18n="reportHint"></p>
 
@@ -42,7 +46,8 @@
 <script src="assets/app.js"></script>
 <script>
 (function () {
-  const { CFG, TYPES, ICONS, API, store, t, esc, pad2, fmtDate, relDays, daysSince, statusOf, sortEntries, latestByType, mountChrome, driveThumb, drivePreview } = SP;
+  const { CFG, TYPES, ICONS, API, store, t, esc, pad2, fmtDate, relDays, daysSince, statusOf, sortEntries, latestByType, mountChrome, driveThumb, drivePreview,
+    schedulesFor, pendingSchedule, nextDue, floorAlerts, alertsHtml, shortDate } = SP;
   mountChrome({ linkHome: false });
 
   const q = new URLSearchParams(location.search);
@@ -68,17 +73,25 @@
   function renderStatus() {
     const items = document.getElementById("items");
     const verdict = document.getElementById("verdict");
+    const box = document.getElementById("alertsBox");
     if (!entries) {
       items.innerHTML = TYPES.map(() => '<div class="item ftile skeleton" style="min-height:190px"></div>').join("");
       verdict.innerHTML = "";
+      box.hidden = true;
       return;
     }
     const latest = latestByType(entries);
+    const scheds = schedulesFor(hostel, floor);
+    const alerts = floorAlerts(hostel, floor, entries);
+    document.getElementById("alerts").innerHTML = alertsHtml(alerts);
+    box.hidden = !alerts.length;
     const sts = [];
     items.innerHTML = TYPES.map(ty => {
       const e = latest[ty];
       const d = e ? daysSince(e.date) : null;
       const st = statusOf(ty, d);
+      const nd = nextDue(ty, e, pendingSchedule(ty, scheds, e));
+      const nextLbl = t(ty === "jar" ? "nextReplace" : ty === "fridge" ? "nextFridge" : "nextClean");
       sts.push(st);
       return `<article class="item ${st}">
         <div class="ic">${ICONS[ty]}</div>
@@ -87,6 +100,7 @@
           <div class="k">${esc(t(ty === "jar" ? "lastReplaced" : "lastCleaned"))}</div>
           <div class="rel">${e ? esc(relDays(d)) : esc(t("noRecord"))}</div>
           ${e ? `<div class="dt">${esc(fmtDate(e.date, { weekday: "short", day: "numeric", month: "long", year: "numeric" }))}</div>` : ""}
+          ${nd ? `<div class="next${nd.scheduled ? " sched" : ""}">${esc(nextLbl)}: <b>${esc(shortDate(nd.date))}${nd.time ? ", " + esc(nd.time) : ""}</b>${nd.scheduled ? ` <span class="tag">${esc(t("scheduled"))}</span>` : ""}</div>` : ""}
         </div>
         <span class="chip ${st}"><i class="dot ${st}"></i>${esc(t(st))}</span>
       </article>`;

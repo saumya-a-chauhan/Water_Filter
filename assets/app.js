@@ -98,7 +98,31 @@
       legend_warn: "Due soon",
       legend_bad: "Overdue",
       legend_none: "No record yet",
-      noneYet: "No cleaning recorded yet for this floor"
+      noneYet: "No cleaning recorded yet for this floor",
+      alerts: "Alerts",
+      wardenAlerts: "Alerts",
+      wardenSub: "Overdue first, then due soon and scheduled. Tap an alert to open that floor.",
+      allClear: "No overdue or due items right now.",
+      noRecordSummary: "{n} items on {f} floors have no record yet.",
+      nextClean: "Next cleaning",
+      nextReplace: "Replace by",
+      nextFridge: "Next clear-out",
+      scheduled: "Scheduled",
+      weekly: "Cleaned every week",
+      dueToday: "today",
+      dueTomorrow: "tomorrow",
+      dueBy: "by {date}",
+      al_good: "{item} is fine. Next cleaning by {date}.",
+      al_good_jar: "{item} is fine. Replace by {date}.",
+      al_warn: "{item} cleaning is due {when}.",
+      al_warn_jar: "{item} replacement is due {when}.",
+      al_bad: "{item} needs cleaning: {n} days since the last cleaning.",
+      al_bad_jar: "{item} needs replacing: in use for {n} days.",
+      al_none: "{item}: no record yet. Log the first cleaning.",
+      al_none_jar: "{item}: no record of when it was last replaced.",
+      al_sched: "{item} cleaning scheduled for {date}.",
+      al_food: " Remove your food, or label it with your name and date, before then.",
+      al_sched_missed: "{item} cleaning scheduled for {date} was not logged."
     },
     hi: {
       mediaStep: "फ़ोटो या वीडियो (ज़रूरी नहीं)",
@@ -193,7 +217,31 @@
       legend_warn: "जल्द करना है",
       legend_bad: "देर हो गई",
       legend_none: "अभी कोई रिकॉर्ड नहीं",
-      noneYet: "इस मंज़िल की अभी कोई सफ़ाई दर्ज नहीं हुई"
+      noneYet: "इस मंज़िल की अभी कोई सफ़ाई दर्ज नहीं हुई",
+      alerts: "सूचनाएँ",
+      wardenAlerts: "सूचनाएँ",
+      wardenSub: "पहले देर वाले काम, फिर जल्द होने वाले और तय काम। मंज़िल खोलने के लिए सूचना पर टैप करें।",
+      allClear: "अभी कोई काम देर से या बाकी नहीं है।",
+      noRecordSummary: "{f} मंज़िलों पर {n} चीज़ों का अभी कोई रिकॉर्ड नहीं है।",
+      nextClean: "अगली सफ़ाई",
+      nextReplace: "बदलने की तारीख़",
+      nextFridge: "अगली सफ़ाई",
+      scheduled: "तय",
+      weekly: "हर हफ़्ते सफ़ाई",
+      dueToday: "आज",
+      dueTomorrow: "कल",
+      dueBy: "{date} तक",
+      al_good: "{item} ठीक है। अगली सफ़ाई {date} तक।",
+      al_good_jar: "{item} ठीक है। {date} तक बदलनी है।",
+      al_warn: "{item} की सफ़ाई {when} करनी है।",
+      al_warn_jar: "{item} {when} बदलनी है।",
+      al_bad: "{item} की सफ़ाई ज़रूरी है: पिछली सफ़ाई को {n} दिन हो गए।",
+      al_bad_jar: "{item} बदलनी है: {n} दिन से इस्तेमाल में है।",
+      al_none: "{item}: अभी कोई रिकॉर्ड नहीं। पहली सफ़ाई दर्ज करें।",
+      al_none_jar: "{item}: कब बदली गई, इसका कोई रिकॉर्ड नहीं।",
+      al_sched: "{item} की सफ़ाई {date} को तय है।",
+      al_food: " उससे पहले अपना खाना निकाल लें, या उस पर अपना नाम और तारीख़ लिखें।",
+      al_sched_missed: "{date} को तय {item} की सफ़ाई दर्ज नहीं हुई।"
     },
     pa: {
       mediaStep: "ਫ਼ੋਟੋ ਜਾਂ ਵੀਡੀਓ (ਲਾਜ਼ਮੀ ਨਹੀਂ)",
@@ -288,7 +336,31 @@
       legend_warn: "ਜਲਦੀ ਕਰਨਾ ਹੈ",
       legend_bad: "ਦੇਰ ਹੋ ਗਈ",
       legend_none: "ਅਜੇ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ",
-      noneYet: "ਇਸ ਮੰਜ਼ਿਲ ਦੀ ਅਜੇ ਕੋਈ ਸਫ਼ਾਈ ਦਰਜ ਨਹੀਂ ਹੋਈ"
+      noneYet: "ਇਸ ਮੰਜ਼ਿਲ ਦੀ ਅਜੇ ਕੋਈ ਸਫ਼ਾਈ ਦਰਜ ਨਹੀਂ ਹੋਈ",
+      alerts: "ਸੂਚਨਾਵਾਂ",
+      wardenAlerts: "ਸੂਚਨਾਵਾਂ",
+      wardenSub: "ਪਹਿਲਾਂ ਦੇਰ ਵਾਲੇ ਕੰਮ, ਫਿਰ ਜਲਦੀ ਹੋਣ ਵਾਲੇ ਅਤੇ ਤੈਅ ਕੰਮ। ਮੰਜ਼ਿਲ ਖੋਲ੍ਹਣ ਲਈ ਸੂਚਨਾ 'ਤੇ ਟੈਪ ਕਰੋ।",
+      allClear: "ਇਸ ਵੇਲੇ ਕੋਈ ਕੰਮ ਦੇਰ ਨਾਲ ਜਾਂ ਬਾਕੀ ਨਹੀਂ ਹੈ।",
+      noRecordSummary: "{f} ਮੰਜ਼ਿਲਾਂ 'ਤੇ {n} ਚੀਜ਼ਾਂ ਦਾ ਅਜੇ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ।",
+      nextClean: "ਅਗਲੀ ਸਫ਼ਾਈ",
+      nextReplace: "ਬਦਲਣ ਦੀ ਤਾਰੀਖ਼",
+      nextFridge: "ਅਗਲੀ ਸਫ਼ਾਈ",
+      scheduled: "ਤੈਅ",
+      weekly: "ਹਰ ਹਫ਼ਤੇ ਸਫ਼ਾਈ",
+      dueToday: "ਅੱਜ",
+      dueTomorrow: "ਕੱਲ੍ਹ",
+      dueBy: "{date} ਤੱਕ",
+      al_good: "{item} ਠੀਕ ਹੈ। ਅਗਲੀ ਸਫ਼ਾਈ {date} ਤੱਕ।",
+      al_good_jar: "{item} ਠੀਕ ਹੈ। {date} ਤੱਕ ਬਦਲਣੀ ਹੈ।",
+      al_warn: "{item} ਦੀ ਸਫ਼ਾਈ {when} ਕਰਨੀ ਹੈ।",
+      al_warn_jar: "{item} {when} ਬਦਲਣੀ ਹੈ।",
+      al_bad: "{item} ਦੀ ਸਫ਼ਾਈ ਜ਼ਰੂਰੀ ਹੈ: ਪਿਛਲੀ ਸਫ਼ਾਈ ਨੂੰ {n} ਦਿਨ ਹੋ ਗਏ।",
+      al_bad_jar: "{item} ਬਦਲਣੀ ਹੈ: {n} ਦਿਨਾਂ ਤੋਂ ਵਰਤੋਂ ਵਿੱਚ ਹੈ।",
+      al_none: "{item}: ਅਜੇ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ। ਪਹਿਲੀ ਸਫ਼ਾਈ ਦਰਜ ਕਰੋ।",
+      al_none_jar: "{item}: ਕਦੋਂ ਬਦਲੀ ਗਈ, ਇਸਦਾ ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ।",
+      al_sched: "{item} ਦੀ ਸਫ਼ਾਈ {date} ਨੂੰ ਤੈਅ ਹੈ।",
+      al_food: " ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣਾ ਖਾਣਾ ਕੱਢ ਲਓ, ਜਾਂ ਉਸ 'ਤੇ ਆਪਣਾ ਨਾਮ ਅਤੇ ਤਾਰੀਖ਼ ਲਿਖੋ।",
+      al_sched_missed: "{date} ਨੂੰ ਤੈਅ {item} ਦੀ ਸਫ਼ਾਈ ਦਰਜ ਨਹੀਂ ਹੋਈ।"
     }
   };
   const LANGS = [
@@ -349,7 +421,10 @@
   function parseISO(s) { const [y, m, d] = String(s).split("-").map(Number); return new Date(y, m - 1, d); }
   function daysSince(s) { return Math.round((parseISO(todayISO()) - parseISO(s)) / 86400000); }
   function fmtDate(s, opts) {
-    return parseISO(s).toLocaleDateString(LOCALES[lang], opts || { day: "numeric", month: "short", year: "numeric" });
+    const o = opts || { day: "numeric", month: "short", year: "numeric" };
+    const out = parseISO(s).toLocaleDateString(LOCALES[lang], o);
+    // Some browsers lack Punjabi month names and print "M12"; fall back to English then.
+    return /\bM\d{1,2}\b/.test(out) ? parseISO(s).toLocaleDateString("en-IN", o) : out;
   }
   function relDays(n) {
     if (n <= 0) return t("today");
@@ -385,6 +460,64 @@
     const st = {};
     TYPES.forEach(ty => { st[ty] = statusOf(ty, latest[ty] ? daysSince(latest[ty].date) : null); });
     return { latest, st };
+  }
+
+
+  /* ---------------- schedule, next due date and alerts ---------------- */
+  function interval(type) { return (CFG.INTERVAL && CFG.INTERVAL[type]) || CFG.THRESHOLDS[type][1]; }
+  function schedulesFor(hostel, floor) {
+    return (CFG.SCHEDULE || []).filter(s => s.hostel === hostel && (s.floor === "all" || Number(s.floor) === Number(floor)));
+  }
+  // The earliest planned cleaning of this type that hasn't been logged yet.
+  function pendingSchedule(type, scheds, latest) {
+    const done = latest ? latest.date : "";
+    return scheds.filter(s => s.type === type && !(done && done >= s.date))
+      .sort((a, b) => a.date.localeCompare(b.date))[0] || null;
+  }
+  function nextDue(type, latest, sched) {
+    const base = latest ? addDays(latest.date, interval(type)) : null;
+    if (sched && sched.date >= todayISO() && (!base || sched.date <= base)) return { date: sched.date, scheduled: true, time: sched.time };
+    return base ? { date: base, scheduled: false } : null;
+  }
+  function shortDate(s) { return fmtDate(s, { weekday: "short", day: "numeric", month: "short" }); }
+  function whenText(dateIso) {
+    const n = -daysSince(dateIso);
+    if (n <= 0) return t("dueToday");
+    if (n === 1) return t("dueTomorrow");
+    return t("dueBy", { date: shortDate(dateIso) });
+  }
+  function schedDate(s) { return shortDate(s.date) + (s.time ? ", " + s.time : ""); }
+  const LEVEL_ORDER = { bad: 0, warn: 1, info: 2, none: 3, good: 4 };
+  // One alert per item, plus any planned cleaning, worst first.
+  function floorAlerts(hostel, floor, entries) {
+    const latest = latestByType(entries);
+    const scheds = schedulesFor(hostel, floor);
+    const out = [];
+    TYPES.forEach(ty => {
+      const e = latest[ty];
+      const d = e ? daysSince(e.date) : null;
+      const st = statusOf(ty, d);
+      const item = t(ty), jar = ty === "jar" ? "_jar" : "";
+      const sched = pendingSchedule(ty, scheds, e);
+      const nd = nextDue(ty, e, sched);
+      if (sched && sched.date < todayISO()) {
+        out.push({ type: ty, level: "bad", text: t("al_sched_missed", { item, date: schedDate(sched) }) });
+      } else if (sched) {
+        out.push({ type: ty, level: "info", text: t("al_sched", { item, date: schedDate(sched) }) + (ty === "fridge" ? t("al_food") : "") });
+      }
+      if (st === "none") {
+        if (!sched) out.push({ type: ty, level: "none", text: t("al_none" + jar, { item }) });
+        return;
+      }
+      if (st === "bad") out.push({ type: ty, level: "bad", text: t("al_bad" + jar, { item, n: d }) });
+      else if (st === "warn") out.push({ type: ty, level: "warn", text: t("al_warn" + jar, { item, when: whenText(addDays(e.date, interval(ty))) }) });
+      else if (!nd.scheduled) out.push({ type: ty, level: "good", text: t("al_good" + jar, { item, date: shortDate(nd.date) }) });
+    });
+    return out.sort((a, b) => LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level]);
+  }
+  function alertsHtml(list) {
+    return '<ul class="alerts">' + list.map(a =>
+      `<li class="al ${a.level}"><span class="al-ic">${ICONS[a.type]}</span><span class="al-tx">${esc(a.text)}</span></li>`).join("") + "</ul>";
   }
 
   /* ---------------- data: Google Apps Script ---------------- */
@@ -535,6 +668,7 @@
     t, tIn, setLang, applyI18n, get lang() { return lang; },
     todayISO, addDays, daysSince, fmtDate, relDays, statusOf, parseISO,
     esc, pad2, floorUrl, siteBase, sortEntries, latestByType, floorStatus, mountChrome,
-    gate, lockPhone, compressImage, driveThumb, drivePreview
+    gate, lockPhone, compressImage, driveThumb, drivePreview,
+    interval, schedulesFor, pendingSchedule, nextDue, floorAlerts, alertsHtml, schedDate, shortDate
   };
 })();

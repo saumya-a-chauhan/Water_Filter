@@ -33,6 +33,16 @@
   <section class="sec wrap">
     <div class="sec-head">
       <div>
+        <h2 data-i18n="wardenAlerts"></h2>
+        <p class="lead" data-i18n="wardenSub"></p>
+      </div>
+    </div>
+    <div id="wAlerts"></div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="sec-head">
+      <div>
         <h2 data-i18n="overview"></h2>
         <p class="lead" data-i18n="overviewSub"></p>
       </div>
@@ -53,11 +63,40 @@
 <script src="assets/app.js"></script>
 <script>
 (function () {
-  const { CFG, TYPES, ICONS, API, t, pad2, floorStatus, mountChrome, esc, gate, lockPhone } = SP;
+  const { CFG, TYPES, ICONS, API, t, pad2, floorStatus, floorAlerts, mountChrome, esc, gate, lockPhone } = SP;
   mountChrome();
   document.getElementById("lock").onclick = lockPhone;
   const box = document.getElementById("overview");
+  const wbox = document.getElementById("wAlerts");
   let entries = null, failed = false;
+
+  function renderAlerts() {
+    if (failed) { wbox.innerHTML = ""; return; }
+    if (!entries) { wbox.innerHTML = '<div class="ftile skeleton" style="min-height:90px"></div>'; return; }
+    const rows = [];
+    let noneItems = 0;
+    const noneFloors = new Set();
+    CFG.HOSTELS.forEach(h => {
+      for (let f = 1; f <= CFG.FLOORS; f++) {
+        floorAlerts(h, f, entries.filter(e => e.hostel === h && e.floor === f)).forEach(a => {
+          if (a.level === "none") { noneItems++; noneFloors.add(h + f); return; }
+          if (a.level === "good") return;
+          rows.push(Object.assign({ h, f }, a));
+        });
+      }
+    });
+    const order = { bad: 0, warn: 1, info: 2 };
+    rows.sort((a, b) => order[a.level] - order[b.level] || a.h.localeCompare(b.h) || a.f - b.f);
+    let html = rows.length
+      ? '<ul class="alerts warden">' + rows.map(a =>
+          `<li class="al ${a.level}"><a href="floor.html?h=${a.h}&f=${a.f}">
+            <span class="al-ic">${ICONS[a.type]}</span>
+            <span class="al-tx"><span class="al-where">${esc(t(a.h))} · ${esc(t("floorN", { n: a.f }))}</span>${esc(a.text)}</span>
+          </a></li>`).join("") + "</ul>"
+      : `<div class="verdict good"><span class="pulse"></span><span>${esc(t("allClear"))}</span></div>`;
+    if (noneItems) html += `<p class="al-summary"><i class="dot none"></i>${esc(t("noRecordSummary", { n: noneItems, f: noneFloors.size }))}</p>`;
+    wbox.innerHTML = html;
+  }
 
   function skeleton() {
     box.innerHTML = CFG.HOSTELS.map(() =>
@@ -65,6 +104,7 @@
     ).join("");
   }
   function render() {
+    renderAlerts();
     if (failed) {
       box.innerHTML = `<div class="err"><span>${esc(t("loadError"))}</span><button class="btn ghost" id="retry">${esc(t("retry"))}</button></div>`;
       document.getElementById("retry").onclick = load;
